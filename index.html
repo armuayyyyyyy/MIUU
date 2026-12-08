@@ -1,1 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>甜蜜日記 Sweet Diary｜韓系手工蛋糕專賣店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-ivory: #FFFDFB;
+      --bg-beige: #F3ECE2;
+      --bg-pink: #F9EBEE;
+      --pink-pastel: #EBC7CD;
+      --pink-accent: #D296A1;
+      --pink-deep: #B87985;
+      --text-main: #463934;
+      --text-muted: #84736B;
+      --border: #E8DDD2;
+      --shadow: 0 12px 32px rgba(70, 57, 52, 0.06);
+      --shadow-hover: 0 18px 40px rgba(184, 121, 133, 0.15);
+      --ease: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .serif { font-family: 'Noto Serif TC', serif; font-weight: 600; letter-spacing: 0.04em; }
+    .en-accent { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.14em; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 22px; }
 
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .top-bar {
+      background: var(--bg-beige);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 221, 210, 0.75);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+    .brand-logo { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-logo .zh { font-family: 'Noto Serif TC', serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.08em; }
+    .brand-logo .en { font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; color: var(--pink-deep); letter-spacing: 0.2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { font-size: 0.94rem; position: relative; padding: 5px 0; transition: color 0.25s; }
+    .nav-links a::after { content: ""; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background: var(--pink-accent); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--pink-deep); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .cart-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: 999px;
+      background: var(--text-main); color: var(--bg-ivory); font-size: 0.88rem; transition: var(--ease);
+    }
+    .cart-btn:hover { background: var(--pink-deep); transform: translateY(-1px); }
+    .cart-badge {
+      background: var(--pink-pastel); color: var(--text-main); font-weight: 700; font-size: 0.75rem;
+      min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+    }
+    .mobile-menu-btn { display: none; font-size: 1.45rem; color: var(--text-main); padding: 6px; }
+    .mobile-nav { display: none; background: var(--bg-ivory); border-bottom: 1px solid var(--border); padding: 12px 22px 20px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 11px 0; border-bottom: 1px solid var(--bg-beige); font-size: 0.95rem; }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 28px; border-radius: 999px;
+      background: var(--pink-accent); color: #fff; font-size: 0.94rem; font-weight: 500;
+      transition: var(--ease); box-shadow: 0 8px 20px rgba(210, 150, 161, 0.28);
+    }
+    .btn-primary:hover { background: var(--pink-deep); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 26px; border-radius: 999px;
+      border: 1px solid var(--text-main); color: var(--text-main); font-size: 0.94rem; transition: var(--ease);
+    }
+    .btn-outline:hover { background: var(--text-main); color: var(--bg-ivory); }
+
+    /* Hero */
+    .hero { padding: 52px 0 80px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; top: -110px; right: -110px; width: 440px; height: 440px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(235, 199, 205, 0.4) 0%, transparent 70%); z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+    .hero-tag {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: var(--bg-pink); color: var(--pink-deep); font-size: 0.8rem;
+      letter-spacing: 0.14em; margin-bottom: 18px; border: 1px solid var(--pink-pastel);
+    }
+    .hero-title { font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.28; margin-bottom: 16px; }
+    .hero-slogan { font-family: 'Noto Serif TC', serif; font-size: clamp(1.08rem, 1.8vw, 1.32rem); color: var(--pink-deep); margin-bottom: 18px; font-weight: 500; }
+    .hero-desc { color: var(--text-muted); font-size: 0.96rem; max-width: 490px; margin-bottom: 30px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 32px; }
+    .hero-stats { display: flex; gap: 30px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .stat-item strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; line-height: 1.1; }
+    .stat-item span { font-size: 0.82rem; color: var(--text-muted); }
+
+    .hero-showcase { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 14px; }
+    .showcase-card {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: var(--bg-beige); border: 1px solid var(--border); box-shadow: var(--shadow); cursor: pointer; transition: var(--ease);
+    }
+    .showcase-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .showcase-main { aspect-ratio: 4 / 5; }
+    .showcase-side { display: flex; flex-direction: column; gap: 14px; }
+    .showcase-sub { flex: 1; aspect-ratio: 1 / 1; }
+    .showcase-caption {
+      position: absolute; left: 12px; right: 12px; bottom: 12px;
+      background: rgba(255, 253, 251, 0.92); backdrop-filter: blur(8px);
+      padding: 9px 13px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; gap: 8px;
+    }
+    .showcase-caption .price { color: var(--pink-deep); font-weight: 600; white-space: nowrap; }
+
+    /* Photo Box */
+    .cake-photo-wrap { position: relative; width: 100%; height: 100%; background: var(--bg-beige); overflow: hidden; }
+    .cake-photo-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .product-card:hover .cake-photo-wrap img, .showcase-card:hover .cake-photo-wrap img { transform: scale(1.05); }
+    .photo-missing {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 16px; background: linear-gradient(145deg, #F8EFEA, #F3E5E7); color: var(--text-muted); font-size: 0.8rem;
+    }
+    .cake-photo-wrap.missing img { display: none; }
+    .cake-photo-wrap.missing .photo-missing { display: flex; }
+
+    /* Sections */
+    section { padding: 78px 0; }
+    .section-header { text-align: center; max-width: 620px; margin: 0 auto 44px; }
+    .section-subtitle { display: inline-block; font-family: 'Cormorant Garamond', serif; font-size: 0.94rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pink-deep); margin-bottom: 6px; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .section-desc { color: var(--text-muted); font-size: 0.94rem; }
+
+    /* Story */
+    .story-section { background: var(--bg-ivory); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .story-quote { max-width: 760px; margin: 0 auto; text-align: center; background: var(--bg-pink); border: 1px solid var(--pink-pastel); border-radius: 22px; padding: 32px 28px; }
+    .story-quote p { font-family: 'Noto Serif TC', serif; font-size: 1.08rem; line-height: 1.9; }
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+    .story-card { background: var(--bg-cream); border: 1px solid var(--border); border-radius: 16px; padding: 30px 24px; text-align: center; transition: var(--ease); }
+    .story-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--pink-pastel); }
+    .story-icon { width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%; background: var(--bg-pink); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+    .story-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .story-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Products */
+    .filter-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-ivory); color: var(--text-muted); font-size: 0.86rem; transition: var(--ease);
+    }
+    .tab-btn:hover, .tab-btn.active { background: var(--pink-accent); border-color: var(--pink-accent); color: #fff; }
+    .right-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-order-flip {
+      padding: 8px 14px; border-radius: 999px; background: var(--bg-pink); border: 1px solid var(--pink-pastel);
+      color: var(--pink-deep); font-size: 0.8rem; font-weight: 500; transition: var(--ease);
+    }
+    .btn-order-flip:hover { background: var(--pink-pastel); color: var(--text-main); }
+    .search-box { position: relative; min-width: 220px; }
+    .search-box input {
+      width: 100%; padding: 9px 14px 9px 36px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-ivory); color: var(--text-main); font-size: 0.86rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--pink-accent); }
+    .search-box span { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 0.86rem; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .product-card {
+      background: var(--bg-ivory); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: var(--ease);
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--pink-pastel); }
+    .product-img-box { position: relative; aspect-ratio: 4 / 4.4; cursor: pointer; }
+    .product-badge {
+      position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 253, 251, 0.92); font-size: 0.72rem; border: 1px solid var(--border);
+    }
+    .product-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .product-title { font-size: 1.02rem; margin-bottom: 5px; cursor: pointer; }
+    .product-title:hover { color: var(--pink-deep); }
+    .product-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 7px; }
+    .product-desc {
+      font-size: 0.83rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12px; flex: 1;
+    }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--bg-beige); }
+    .product-price { font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 1.04rem; color: var(--pink-deep); }
+    .product-actions { display: flex; gap: 6px; }
+    .btn-sm-detail { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); font-size: 0.76rem; color: var(--text-main); }
+    .btn-sm-detail:hover { background: var(--bg-beige); }
+    .btn-sm-add { padding: 6px 12px; border-radius: 999px; background: var(--pink-accent); color: #fff; font-size: 0.76rem; }
+    .btn-sm-add:hover { background: var(--pink-deep); }
+
+    /* Custom Cake */
+    .custom-section { background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-pink) 50%, var(--bg-cream) 100%); }
+    .custom-container {
+      background: var(--bg-ivory); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: var(--shadow); padding: 36px; display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 36px; align-items: start;
+    }
+    .custom-preview-card {
+      background: var(--bg-cream); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px 22px; text-align: center; position: sticky; top: 96px;
+    }
+    .cake-visual-board {
+      width: 210px; height: 210px; margin: 0 auto 20px; border-radius: 50%;
+      border: 10px solid var(--bg-beige); box-shadow: inset 0 4px 14px rgba(70, 57, 52, 0.08), 0 10px 24px rgba(70, 57, 52, 0.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; position: relative; transition: background-color 0.4s;
+    }
+    .cake-visual-board::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, 0.75); pointer-events: none; }
+    .board-msg { font-family: 'Noto Serif TC', serif; font-size: 0.98rem; word-break: break-word; z-index: 1; }
+    .board-size-badge { margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); font-size: 0.74rem; color: var(--text-muted); }
+    .custom-summary-list { text-align: left; font-size: 0.85rem; color: var(--text-muted); background: var(--bg-ivory); padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .custom-summary-list div { display: flex; justify-content: space-between; padding: 4px 0; gap: 10px; }
+    .custom-summary-list strong { color: var(--text-main); text-align: right; }
+    .custom-price-display { font-family: 'Noto Serif TC', serif; font-size: 1.6rem; color: var(--pink-deep); font-weight: 700; margin-bottom: 14px; }
+
+    .custom-form-group { margin-bottom: 22px; }
+    .custom-label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 9px; }
+    .option-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-choice { padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-cream); font-size: 0.84rem; color: var(--text-main); transition: var(--ease); }
+    .pill-choice.selected { background: var(--bg-pink); border-color: var(--pink-deep); color: var(--pink-deep); font-weight: 600; }
+    .color-dots { display: flex; gap: 10px; flex-wrap: wrap; }
+    .color-dot-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-cream); font-size: 0.83rem; }
+    .color-dot-btn.selected { border-color: var(--pink-deep); background: var(--bg-pink); font-weight: 600; }
+    .swatch { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+    .text-input { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-cream); font-family: inherit; font-size: 0.9rem; color: var(--text-main); outline: none; }
+    .text-input:focus { border-color: var(--pink-accent); background: #fff; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; }
+    .contact-info-box, .contact-form-box { background: var(--bg-ivory); border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
+    .info-row { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+    .info-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-pink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-row h4 { font-size: 0.95rem; margin-bottom: 2px; }
+    .info-row p { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Footer */
+    footer { background: var(--bg-beige); border-top: 1px solid var(--border); padding: 48px 0 26px; text-align: center; }
+    .footer-brand { font-family: 'Noto Serif TC', serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; }
+    .footer-slogan { color: var(--pink-deep); font-size: 0.92rem; margin-bottom: 20px; }
+    .footer-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 22px; font-size: 0.86rem; color: var(--text-muted); }
+    .copyright { font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 18px; }
+
+    /* Drawer & Modals */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(70, 57, 52, 0.35); backdrop-filter: blur(3px); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; width: 100%; max-width: 420px; height: 100vh;
+      background: var(--bg-ivory); z-index: 1001; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: -10px 0 32px rgba(70, 57, 52, 0.12);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-header { padding: 20px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .close-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-beige); color: var(--text-main); font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
+    .cart-empty { text-align: center; padding: 56px 18px; color: var(--text-muted); }
+    .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--bg-beige); }
+    .cart-item-thumb { width: 68px; height: 68px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: var(--bg-pink); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 2px; }
+    .cart-item-spec { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 7px; }
+    .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .qty-ctrl { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; }
+    .qty-ctrl button { padding: 2px 9px; font-size: 0.88rem; }
+    .qty-ctrl span { padding: 0 7px; font-size: 0.82rem; }
+    .remove-item-btn { font-size: 0.76rem; color: var(--text-muted); text-decoration: underline; }
+    .drawer-footer { padding: 18px 22px 24px; border-top: 1px solid var(--border); background: var(--bg-cream); }
+    .total-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .total-row strong { font-family: 'Noto Serif TC', serif; font-size: 1.3rem; color: var(--pink-deep); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(70, 57, 52, 0.45); backdrop-filter: blur(4px); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--bg-ivory); border-radius: 22px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 22px 54px rgba(70, 57, 52, 0.2); animation: popIn 0.28s ease; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .modal-close { position: absolute; top: 14px; right: 14px; z-index: 5; }
+    .detail-modal-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .detail-modal-img { aspect-ratio: 4 / 4.5; background: var(--bg-beige); }
+    .detail-modal-body { padding: 30px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .checkout-modal-body { padding: 30px 28px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .receipt-box { background: var(--bg-cream); border: 1px dashed var(--pink-accent); border-radius: 14px; padding: 20px; margin: 18px 0; text-align: left; font-size: 0.88rem; }
+
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: var(--text-main); color: var(--bg-ivory); padding: 11px 22px; border-radius: 999px;
+      font-size: 0.86rem; z-index: 1500; opacity: 0; pointer-events: none; transition: all 0.32s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1060px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .custom-container { grid-template-columns: 1fr; }
+      .custom-preview-card { position: static; }
+    }
+    @media (max-width: 840px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+      .hero-grid, .story-grid, .contact-grid, .detail-modal-grid, .form-grid-2 { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .hero-showcase { grid-template-columns: 1fr; }
+      .showcase-side { flex-direction: row; }
+      .custom-container, .checkout-modal-body, .contact-info-box, .contact-form-box { padding: 22px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">✨ 每日限量手作新鮮配送｜全館訂購皆附韓系質感蠟燭與手寫祝賀小卡 ✨</div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo">
+        <span class="zh">甜蜜日記</span>
+        <span class="en">Sweet Diary</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">首頁</a></li>
+        <li><a href="#story">品牌故事</a></li>
+        <li><a href="#products">精選蛋糕</a></li>
+        <li><a href="#custom">客製化服務</a></li>
+        <li><a href="#contact">聯絡我們</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCart()">
+          <span>🛍️ 購物車</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="選單">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="#home" onclick="toggleMobileNav()">首頁</a>
+      <a href="#story" onclick="toggleMobileNav()">品牌故事</a>
+      <a href="#products" onclick="toggleMobileNav()">精選蛋糕</a>
+      <a href="#custom" onclick="toggleMobileNav()">客製化服務</a>
+      <a href="#contact" onclick="toggleMobileNav()">聯絡我們</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="hero-tag en-accent">HANDMADE KOREAN PATISSERIE</span>
+        <h1 class="hero-title">把日常的溫柔，<br>寫進甜蜜日記裡。</h1>
+        <p class="hero-slogan">「每一口甜蜜，都是幸福的開始。」</p>
+        <p class="hero-desc">
+          甜蜜日記 Sweet Diary 嚴選日本北海道十勝生乳與當季小農鮮果，減糖低負擔的韓系美學配方，為您的生日、紀念日與每個微小卻閃亮的日常，烘焙專屬的儀式感。
+        </p>
+        <div class="hero-cta">
+          <a href="#products" class="btn-primary">探索 20 款手作蛋糕</a>
+          <a href="#custom" class="btn-outline">訂製專屬客製蛋糕</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>100%</strong><span>日本進口鮮奶油</span></div>
+          <div class="stat-item"><strong>20</strong><span>實拍原創風味</span></div>
+          <div class="stat-item"><strong>3 Days</strong><span>接單現做新鮮賞味</span></div>
+        </div>
+      </div>
+
+      <div class="hero-showcase reveal" id="heroShowcase"></div>
+    </div>
+  </section>
+
+  <section id="story" class="story-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">OUR BRAND STORY</span>
+        <h2 class="section-title">品牌故事｜關於甜蜜日記</h2>
+        <p class="section-desc">每一份手作蛋糕，都是替珍貴時刻寫下的一頁溫柔備忘錄。</p>
+      </div>
+      <div class="story-quote reveal">
+        <p>
+          「我們相信，甜點不只是餐桌上的點綴，而是情感傳遞的語言。<br>
+          從清晨五點的第一顆雞蛋、親自熬煮的季節果醬，到每一朵細心裱上的奶油花邊——<br>
+          <strong>甜蜜日記 Sweet Diary</strong> 堅持減糖、無添加防腐劑與人工香精，<br>
+          只願當您切開蛋糕的那一刻，能感受到純粹而治癒的幸福。」
+        </p>
+      </div>
+      <div class="story-grid">
+        <div class="story-card reveal">
+          <div class="story-icon">🥛</div>
+          <h3>北海道十勝生乳霜</h3>
+          <p>嚴選 100% 純動物性鮮奶油，質地輕盈如雪、入口即化不甜膩，吃得到最純淨的乳香。</p>
+        </div>
+        <div class="story-card reveal">
+          <div class="story-icon">🍓</div>
+          <h3>產地直送當季鮮果</h3>
+          <p>依循四季節氣挑選大湖草莓、愛文芒果、麝香青提與甜柿，新鮮手切呈現飽滿果香。</p>
+        </div>
+        <div class="story-card reveal">
+          <div class="story-icon">🎀</div>
+          <h3>韓系美學專屬訂製</h3>
+          <p>融合復古擠花、法式千層與東方茶韻，提供客製化抹面與手寫祝福，讓心意獨一無二。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">SIGNATURE COLLECTION</span>
+        <h2 class="section-title">精選蛋糕系列</h2>
+        <p class="section-desc">全系列共 20 款實拍手工蛋糕，點擊蛋糕可查看詳細尺寸、內餡風味並加入購物車。</p>
+      </div>
+
+      <div class="filter-controls reveal">
+        <div class="category-tabs" id="categoryTabs">
+          <button class="tab-btn active" data-cat="全部">全部款式 (20)</button>
+          <button class="tab-btn" data-cat="季節鮮果">季節鮮果</button>
+          <button class="tab-btn" data-cat="特調茶香">特調茶香</button>
+          <button class="tab-btn" data-cat="韓系設計">韓系設計</button>
+          <button class="tab-btn" data-cat="法式千層">法式千層</button>
+          <button class="tab-btn" data-cat="濃郁可可">濃郁可可</button>
+          <button class="tab-btn" data-cat="經典烘焙">經典烘焙</button>
+        </div>
+        <div class="right-tools">
+          <button class="btn-order-flip" onclick="togglePhotoOrder()" title="若照片與商品名稱剛好相反，可一鍵切換 1~20 與 20~1 順序">🔄 對調圖片順序 (1↔20)</button>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="搜尋名稱、水果或口味..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section id="custom" class="custom-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">BESPOKE CAKE SERVICE</span>
+        <h2 class="section-title">專屬客製化蛋糕服務</h2>
+        <p class="section-desc">自由搭配尺寸、蛋糕體、內餡、韓系奶油色調與手寫祝福文字，打造屬於您的夢想蛋糕。</p>
+      </div>
+      <div class="custom-container reveal">
+        <div class="custom-preview-card">
+          <div class="cake-visual-board" id="customVisualBoard" style="background:#FFFDF9;">
+            <div class="board-msg" id="previewMsg">Happy Birthday ♡</div>
+            <span class="board-size-badge" id="previewSizeBadge">6 吋經典款</span>
+          </div>
+          <div class="custom-summary-list">
+            <div><span>蛋糕尺寸</span><strong id="sumSize">6 吋經典款（約 4-6 人）</strong></div>
+            <div><span>蛋糕體口味</span><strong id="sumSponge">原味香草戚風</strong></div>
+            <div><span>精選內餡</span><strong id="sumFilling">新鮮大湖草莓</strong></div>
+            <div><span>抹面色系</span><strong id="sumColor">奶油純白</strong></div>
+            <div><span>祝福文字</span><strong id="sumMsg">Happy Birthday ♡</strong></div>
+          </div>
+          <div class="custom-price-display" id="customPriceDisplay">NT$1,380</div>
+          <button class="btn-primary" style="width:100%;" onclick="addCustomCakeToCart()">將客製蛋糕加入購物車</button>
+        </div>
+
+        <div>
+          <div class="custom-form-group">
+            <label class="custom-label">1. 選擇蛋糕尺寸</label>
+            <div class="option-pills" id="customSizeOptions">
+              <button type="button" class="pill-choice" data-val="4 吋迷你款（約 2-3 人）" data-short="4 吋迷你款" data-price="980">4 吋迷你款 · NT$980</button>
+              <button type="button" class="pill-choice selected" data-val="6 吋經典款（約 4-6 人）" data-short="6 吋經典款" data-price="1380">6 吋經典款 · NT$1,380</button>
+              <button type="button" class="pill-choice" data-val="8 吋派對款（約 8-10 人）" data-short="8 吋派對款" data-price="1820">8 吋派對款 · NT$1,820</button>
+            </div>
+          </div>
+          <div class="custom-form-group">
+            <label class="custom-label">2. 選擇蛋糕體口味</label>
+            <div class="option-pills" id="customSpongeOptions">
+              <button type="button" class="pill-choice selected" data-val="原味香草戚風" data-add="0">原味香草戚風</button>
+              <button type="button" class="pill-choice" data-val="炭焙烏龍茶香" data-add="60">炭焙烏龍茶香 (+NT$60)</button>
+              <button type="button" class="pill-choice" data-val="宇治小山園抹茶" data-add="100">宇治小山園抹茶 (+NT$100)</button>
+              <button type="button" class="pill-choice" data-val="70% 法芙娜可可" data-add="80">70% 法芙娜可可 (+NT$80)</button>
+              <button type="button" class="pill-choice" data-val="英國伯爵紅茶" data-add="60">英國伯爵紅茶 (+NT$60)</button>
+            </div>
+          </div>
+          <div class="custom-form-group">
+            <label class="custom-label">3. 選擇雙層精選內餡</label>
+            <div class="option-pills" id="customFillingOptions">
+              <button type="button" class="pill-choice selected" data-val="新鮮大湖草莓" data-add="0">新鮮大湖草莓</button>
+              <button type="button" class="pill-choice" data-val="手打大甲芋泥＆布丁" data-add="80">手打芋泥＆布丁 (+NT$80)</button>
+              <button type="button" class="pill-choice" data-val="海鹽焦糖脆脆" data-add="60">海鹽焦糖脆脆 (+NT$60)</button>
+              <button type="button" class="pill-choice" data-val="五色綜合鮮果" data-add="120">五色綜合鮮果 (+NT$120)</button>
+              <button type="button" class="pill-choice" data-val="自熬藍莓＆生乳奶凍" data-add="90">藍莓＆奶凍 (+NT$90)</button>
+            </div>
+          </div>
+          <div class="custom-form-group">
+            <label class="custom-label">4. 選擇韓系鮮奶油抹面色調</label>
+            <div class="color-dots" id="customColorOptions">
+              <button type="button" class="color-dot-btn selected" data-val="奶油純白" data-hex="#FFFDF9"><span class="swatch" style="background:#FFFDF9;"></span>奶油純白</button>
+              <button type="button" class="color-dot-btn" data-val="櫻花粉" data-hex="#F7DDE2"><span class="swatch" style="background:#F7DDE2;"></span>櫻花粉</button>
+              <button type="button" class="color-dot-btn" data-val="寶寶藍" data-hex="#DCE9F5"><span class="swatch" style="background:#DCE9F5;"></span>寶寶藍</button>
+              <button type="button" class="color-dot-btn" data-val="薰衣草紫" data-hex="#E8DFF0"><span class="swatch" style="background:#E8DFF0;"></span>薰衣草紫</button>
+              <button type="button" class="color-dot-btn" data-val="嫩芽青綠" data-hex="#E2EDE0"><span class="swatch" style="background:#E2EDE0;"></span>嫩芽青綠</button>
+            </div>
+          </div>
+          <div class="custom-form-group" style="margin-bottom:0;">
+            <label class="custom-label" for="customTextInput">5. 蛋糕手寫祝福文字（最多 20 字）</label>
+            <input type="text" id="customTextInput" class="text-input" maxlength="20" value="Happy Birthday ♡" placeholder="例如：生日快樂、紀念日快樂..." />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">CONTACT US</span>
+        <h2 class="section-title">聯絡我們</h2>
+        <p class="section-desc">若有企業茶會、婚禮派對訂製或臨時急單需求，歡迎隨時與我們聯繫。</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info-box reveal">
+          <div>
+            <h3 style="font-size:1.25rem; margin-bottom:22px;">甜蜜日記 Sweet Diary 旗艦工作室</h3>
+            <div class="info-row"><div class="info-icon">📍</div><div><h4>工作室地址</h4><p>台北市大安區敦化南路一段 187 巷 28 號 1 樓</p></div></div>
+            <div class="info-row"><div class="info-icon">🕒</div><div><h4>營業時間＆取貨時段</h4><p>週二至週日 11:00 - 19:30（每週一公休）</p></div></div>
+            <div class="info-row"><div class="info-icon">📞</div><div><h4>客服專線</h4><p>(02) 2711-8520｜LINE 官方帳號：@sweetdiary.tw</p></div></div>
+            <div class="info-row" style="margin-bottom:0;"><div class="info-icon">✉️</div><div><h4>客服信箱</h4><p>hello@sweetdiary.com.tw</p></div></div>
+          </div>
+          <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--text-muted);">
+            提醒您：手工蛋糕為接單新鮮製作，一般品項建議提前 3 天預訂；客製化多層派對蛋糕請提前 5～7 天預約。
+          </div>
+        </div>
+        <form class="contact-form-box reveal" onsubmit="submitContactForm(event)">
+          <h3 style="font-size:1.2rem; margin-bottom:18px;">線上留言諮詢</h3>
+          <div class="form-grid-2" style="margin-bottom:14px;">
+            <div><label class="custom-label" style="font-size:0.84rem;">您的稱呼 *</label><input type="text" class="text-input" id="contactName" required placeholder="請輸入姓名" /></div>
+            <div><label class="custom-label" style="font-size:0.84rem;">聯絡電話 *</label><input type="tel" class="text-input" id="contactPhone" required placeholder="09XX-XXX-XXX" /></div>
+          </div>
+          <div style="margin-bottom:14px;"><label class="custom-label" style="font-size:0.84rem;">電子信箱 *</label><input type="email" class="text-input" id="contactEmail" required placeholder="name@example.com" /></div>
+          <div style="margin-bottom:18px;"><label class="custom-label" style="font-size:0.84rem;">諮詢內容 *</label><textarea class="text-input" id="contactMsg" rows="4" required placeholder="請告訴我們您想詢問的蛋糕款式、取貨日期或客製需求..."></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;">送出留言</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">甜蜜日記 Sweet Diary</div>
+      <div class="footer-slogan">「每一口甜蜜，都是幸福的開始。」</div>
+      <div class="footer-links">
+        <a href="#home">首頁</a><a href="#story">品牌故事</a><a href="#products">精選蛋糕</a><a href="#custom">客製化服務</a><a href="#contact">聯絡我們</a>
+      </div>
+      <div class="copyright">© 2026 甜蜜日記 Sweet Diary Patisserie. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header"><h3>我的甜蜜購物車</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="total-row"><span>商品總計</span><strong id="cartTotalDisplay">NT$0</strong></div>
+      <button class="btn-primary" style="width:100%;" onclick="openCheckoutModal()">前往線上訂購與結帳</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-card">
+      <button class="close-btn modal-close" onclick="closeDetailModal()">✕</button>
+      <div class="detail-modal-grid" id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeCheckoutModal()">
+    <div class="modal-card" style="max-width:640px;">
+      <button class="close-btn modal-close" onclick="closeCheckoutModal()">✕</button>
+      <div class="checkout-modal-body" id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已加入購物車</div>
+
+  <script>
+    const cakesData = [
+      { id: 1, name: "金秋桂花蜜凍手繪蛋糕", categories: ["特調茶香", "韓系設計"], flavor: "四季春茶戚風 / 桂花鮮奶油 / 晶透桂花蜜凍", desc: "如詩如畫的韓式裱花之作，細膩手擠出朵朵金黃秋桂與翠綠葉片，中央盛裝晶瑩蜂蜜桂花凍，淡雅花茶香典雅浪漫。", sizes: [{ label: "6吋 (4-6人)", price: 1560 }, { label: "8吋 (8-10人)", price: 1980 }] },
+      { id: 2, name: "陽光鳳梨花馬卡龍蛋糕", categories: ["韓系設計", "季節鮮果"], flavor: "原味戚風 / 百香鳳梨卡士達 / 鳳梨果乾＆馬卡龍", desc: "如藝術品般的熱帶微光設計，表層流淌酸甜百香鳳梨奶醬，點綴手工低溫烘焙的盛開鳳梨果乾花、法式馬卡龍與烤椰絲。", sizes: [{ label: "6吋 (4-6人)", price: 1460 }, { label: "8吋 (8-10人)", price: 1890 }] },
+      { id: 3, name: "白桃烏龍茶韻鮮果蛋糕", categories: ["特調茶香", "季節鮮果"], flavor: "炭焙烏龍戚風 / 烏龍鮮奶油 / 白桃＆蜜桃凍", desc: "炭焙烏龍茶葉融入蓬鬆蛋糕體，散發淡雅回甘茶香，搭配清甜白桃果丁與粉嫩蜜桃果凍夾層，交織出高級茶果滋味。", sizes: [{ label: "6吋 (4-6人)", price: 1420 }, { label: "8吋 (8-10人)", price: 1840 }] },
+      { id: 4, name: "金秋甜柿椰絲鮮果蛋糕", categories: ["季節鮮果"], flavor: "紅茶戚風 / 生乳霜 / 甜柿果凍＆鮮切脆柿", desc: "捕捉秋日暖陽的橘金甜美，表層鋪滿晶瑩甜柿果凍醬與細緻椰絲，嚴選清脆甜柿塊與雙色水果夾心，脆甜迷人。", sizes: [{ label: "6吋 (4-6人)", price: 1420 }, { label: "8吋 (8-10人)", price: 1840 }] },
+      { id: 5, name: "翡翠青檸椰香奶凍蛋糕", categories: ["季節鮮果"], flavor: "香草戚風 / 香水青檸奶霜 / 手工椰奶凍", desc: "宛如夏日微風的嫩綠色青檸香緹，夾入清新水果丁與滑嫩彈牙的椰香鮮奶凍，搭配薄切香水青檸片，消暑清爽首選。", sizes: [{ label: "6吋 (4-6人)", price: 1360 }, { label: "8吋 (8-10人)", price: 1780 }] },
+      { id: 6, name: "紫韻芋泥無花果鮮奶油蛋糕", categories: ["季節鮮果", "特調茶香"], flavor: "原味戚風 / 藍莓芋香奶霜 / 大甲芋泥＆無花果", desc: "綿密香濃的大甲芋泥融合淡紫果香奶霜，打造溫柔浪漫的薰衣草紫色外觀，頂部放上清甜軟糯的新鮮無花果切片。", sizes: [{ label: "6吋 (4-6人)", price: 1390 }, { label: "8吋 (8-10人)", price: 1820 }] },
+      { id: 7, name: "蝶豆花紫黑莓千層蛋糕", categories: ["法式千層", "韓系設計"], flavor: "蝶豆花餅皮 / 寶寶藍鮮奶霜 / 野生黑莓醬", desc: "天然蝶豆花染出如晴空般的寶寶藍乳霜，包覆細膩餅皮與紫紅微酸黑莓果醬夾心，綴以新鮮黑莓與椰絲，夢幻又爽口。", sizes: [{ label: "6吋 (4-6人)", price: 1480 }, { label: "8吋 (8-10人)", price: 1920 }] },
+      { id: 8, name: "五月紅楊梅果醬千層蛋糕", categories: ["法式千層", "季節鮮果"], flavor: "法式手煎餅皮 / 楊梅香緹 / 手熬紅楊梅果醬", desc: "二十層手工法式薄餅皮層層抹入紅楊梅果泥香緹，夾入酸甜開胃的自熬楊梅果醬，頂部點綴紅寶石般的飽滿楊梅。", sizes: [{ label: "6吋 (4-6人)", price: 1450 }, { label: "8吋 (8-10人)", price: 1880 }] },
+      { id: 9, name: "薄荷巧克力脆片派對蛋糕", categories: ["濃郁可可", "韓系設計"], flavor: "可可戚風 / 薄荷巧克力碎奶霜 / 黑巧甘納許", desc: "清涼爽朗的薄荷奶霜拌入脆口黑巧克力碎，淋上濃郁黑巧醬並搭配明治巧克力片與格紋生日小旗，派對吸睛必備。", sizes: [{ label: "6吋 (4-6人)", price: 1320 }, { label: "8吋 (8-10人)", price: 1720 }] },
+      { id: 10, name: "宇治抹茶草莓金箔蛋糕", categories: ["特調茶香", "季節鮮果"], flavor: "宇治抹茶戚風 / 抹茶白巧淋面 / 草莓＆金箔", desc: "日本宇治小山園抹茶粉製作濃厚抹醬與淋面，微苦回甘的茶韻襯托鮮紅草莓的酸甜，點綴食用金箔展現極致優雅。", sizes: [{ label: "6吋 (4-6人)", price: 1520 }, { label: "8吋 (8-10人)", price: 1960 }] },
+      { id: 11, name: "仲夏芒芒麻繩田園裸蛋糕", categories: ["季節鮮果"], flavor: "原味戚風 / 生乳鮮奶油 / 新鮮現切愛文芒果", desc: "質樸溫馨的麻繩蝴蝶結繫住滿滿夏日甜蜜，金黃香甜的現切芒果塊大方鋪滿頂部與雙層內餡，充滿陽光氣息。", sizes: [{ label: "6吋 (4-6人)", price: 1360 }, { label: "8吋 (8-10人)", price: 1760 }] },
+      { id: 12, name: "盛夏花園綜合鮮果裸蛋糕", categories: ["季節鮮果", "韓系設計"], flavor: "蜂蜜原味戚風 / 輕盈生乳霜 / 五色當季鮮果", desc: "減糖版韓系裸蛋糕，將芒果、草莓、藍莓、覆盆莓與青提豪華層層夾入波浪生乳奶霜中，宛如繽紛的夏日小花園。", sizes: [{ label: "6吋 (4-6人)", price: 1480 }, { label: "8吋 (8-10人)", price: 1920 }] },
+      { id: 13, name: "森林微光藍莓巧克力蛋糕", categories: ["季節鮮果", "濃郁可可"], flavor: "70%黑巧克力戚風 / 藍莓鮮奶油 / 新鮮藍莓", desc: "法芙娜黑巧克力戚風抹上天然藍莓調色的淡紫灰奶霜，頂部豪邁堆疊飽滿多汁的新鮮藍莓與百里香，微酸襯托可可深韻。", sizes: [{ label: "6吋 (4-6人)", price: 1380 }, { label: "8吋 (8-10人)", price: 1790 }] },
+      { id: 14, name: "麝香青提卡士達奶油塔", categories: ["季節鮮果", "經典烘焙"], flavor: "杏仁甜塔皮 / 香草卡士達 / 無籽青提葡萄", desc: "酥香手工杏仁塔皮填入香草籽熬煮的滑順卡士達醬，鋪滿多汁脆甜的無籽綠葡萄與輕盈鮮奶油擠花，爽口不膩。", sizes: [{ label: "6吋 (4-6人)", price: 1320 }, { label: "8吋 (8-10人)", price: 1720 }] },
+      { id: 15, name: "晨光糖霜老奶奶檸檬磅蛋糕", categories: ["經典烘焙"], flavor: "法式發酵奶油磅蛋糕 / 脆皮檸檬糖霜", desc: "金黃紮實的奶油磅蛋糕淋上現榨檸檬汁調製的脆皮酸甜糖霜，綴以新鮮黃檸檬片與迷迭香，酸香爽口、午後茶點首選。", sizes: [{ label: "長條款 (約500g)", price: 780 }, { label: "雙入禮盒組", price: 1480 }] },
+      { id: 16, name: "暖心肉桂胡蘿蔔乳酪蛋糕", categories: ["經典烘焙"], flavor: "肉桂核桃胡蘿蔔蛋糕 / 澳洲奶油乳酪霜", desc: "新鮮紅蘿蔔絲與香烤核桃、溫潤肉桂粉慢火烘焙，搭配微酸鹹香的奶油乳酪糖霜與手繪感立體小蘿蔔，質樸而治癒。", sizes: [{ label: "6吋 (4-6人)", price: 1180 }, { label: "8吋 (8-10人)", price: 1550 }] },
+      { id: 17, name: "比利時焦糖蓮花脆餅蛋糕", categories: ["特調茶香", "韓系設計"], flavor: "焦糖紅茶戚風 / 海鹽焦糖鮮奶油 / 蓮花脆餅", desc: "香濃肉桂焦糖蓮花脆餅揉合海鹽焦糖鮮奶油，淋上溫潤流心焦糖醬並鋪滿酥脆蓮花餅乾與焦糖脆片，醇厚回甘、層次迷人。", sizes: [{ label: "6吋 (4-6人)", price: 1250 }, { label: "8吋 (8-10人)", price: 1650 }] },
+      { id: 18, name: "淡雪白草莓粉漾淋面蛋糕", categories: ["季節鮮果", "韓系設計"], flavor: "香草戚風 / 草莓優格慕斯 / 淡雪白草莓", desc: "絲滑純白奶霜淋上夢幻櫻花粉白巧克力甘納許，頂部嚴選珍稀粉嫩淡雪白草莓，點綴清新洋甘菊與迷迭香，溫柔氛圍滿分。", sizes: [{ label: "6吋 (4-6人)", price: 1580 }, { label: "8吋 (8-10人)", price: 1980 }] },
+      { id: 19, name: "初戀雪霜草莓鮮奶油蛋糕", categories: ["季節鮮果", "經典烘焙"], flavor: "原味海綿蛋糕 / 北海道鮮奶油 / 大湖草莓", desc: "鬆軟綿密的原味海綿蛋糕與北海道十勝鮮奶油層層堆疊，夾入滿滿鮮甜大湖草莓切片，純白擠花襯托紅寶石般的草莓，經典不敗。", sizes: [{ label: "6吋 (4-6人)", price: 1350 }, { label: "8吋 (8-10人)", price: 1780 }] },
+      { id: 20, name: "復古蜜糖櫻桃奶油蛋糕", categories: ["韓系設計", "經典烘焙"], flavor: "香草戚風 / 草莓香緹鮮奶油 / 櫻桃果醬", desc: "韓系復古巴洛克擠花工藝，溫柔淡粉色鮮奶油搭配珍珠糖珠與垂墜花邊，點綴飽滿晶亮的酒漬紅櫻桃，宛如少女日記裡的浪漫篇章。", sizes: [{ label: "6吋 (4-6人)", price: 1280 }, { label: "8吋 (8-10人)", price: 1680 }] }
+    ];
+
+    let reverseOrder = false;
+    try { reverseOrder = localStorage.getItem("sd_reverse_order") === "1"; } catch (_) {}
+
+    function getImgFileNum(cakeId) { return reverseOrder ? (21 - cakeId) : cakeId; }
+    function getImgPath(cakeId) { return `images/${getImgFileNum(cakeId)}.jpg`; }
+
+    function togglePhotoOrder() {
+      reverseOrder = !reverseOrder;
+      try { localStorage.setItem("sd_reverse_order", reverseOrder ? "1" : "0"); } catch (_) {}
+      renderHeroShowcase();
+      renderProducts();
+      renderCart();
+      showToast(reverseOrder ? "已切換為倒序對應 (1↔20)" : "已切換為正序對應 (1~20)");
+    }
+
+    const fallbackExts = ["JPG", "jpeg", "png", "webp"];
+    function handleImgError(imgEl) {
+      const num = imgEl.getAttribute("data-num");
+      const tried = Number(imgEl.getAttribute("data-tried") || 0);
+      if (num && tried < fallbackExts.length) {
+        imgEl.setAttribute("data-tried", tried + 1);
+        imgEl.src = `images/${num}.${fallbackExts[tried]}`;
+        return;
+      }
+      const wrap = imgEl.closest(".cake-photo-wrap");
+      if (wrap) wrap.classList.add("missing");
+    }
+
+    function renderHeroShowcase() {
+      const c1 = cakesData[0], c2 = cakesData[17], c3 = cakesData[19];
+      document.getElementById("heroShowcase").innerHTML = `
+        <div class="showcase-card showcase-main" onclick="openDetailModal(${c1.id})">
+          <div class="cake-photo-wrap">
+            <img src="${getImgPath(c1.id)}" data-num="${getImgFileNum(c1.id)}" alt="${c1.name}" onerror="handleImgError(this)" />
+            <div class="photo-missing"><strong>${c1.name}</strong><span>${getImgPath(c1.id)}</span></div>
+          </div>
+          <div class="showcase-caption"><span>${c1.name}</span><span class="price">NT$${c1.sizes[0].price.toLocaleString()}</span></div>
+        </div>
+        <div class="showcase-side">
+          <div class="showcase-card showcase-sub" onclick="openDetailModal(${c2.id})">
+            <div class="cake-photo-wrap">
+              <img src="${getImgPath(c2.id)}" data-num="${getImgFileNum(c2.id)}" alt="${c2.name}" onerror="handleImgError(this)" />
+              <div class="photo-missing"><strong>${c2.name}</strong><span>${getImgPath(c2.id)}</span></div>
+            </div>
+            <div class="showcase-caption"><span>淡雪白草莓淋面</span><span class="price">NT$${c2.sizes[0].price.toLocaleString()}</span></div>
+          </div>
+          <div class="showcase-card showcase-sub" onclick="openDetailModal(${c3.id})">
+            <div class="cake-photo-wrap">
+              <img src="${getImgPath(c3.id)}" data-num="${getImgFileNum(c3.id)}" alt="${c3.name}" onerror="handleImgError(this)" />
+              <div class="photo-missing"><strong>${c3.name}</strong><span>${getImgPath(c3.id)}</span></div>
+            </div>
+            <div class="showcase-caption"><span>復古蜜糖櫻桃</span><span class="price">NT$${c3.sizes[0].price.toLocaleString()}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    let currentCategory = "全部";
+    let currentSearch = "";
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const q = currentSearch.trim().toLowerCase();
+      const filtered = cakesData.filter(c => {
+        const matchCat = currentCategory === "全部" || c.categories.includes(currentCategory);
+        const matchSearch = !q || c.name.toLowerCase().includes(q) || c.flavor.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 16px; color:var(--text-muted);">找不到符合「${escapeHtml(currentSearch)}」的蛋糕 💕</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const num = getImgFileNum(c.id);
+        return `
+          <article class="product-card reveal visible">
+            <div class="product-img-box" onclick="openDetailModal(${c.id})">
+              <span class="product-badge">${c.categories[0]}</span>
+              <div class="cake-photo-wrap">
+                <img src="${getImgPath(c.id)}" data-num="${num}" alt="${c.name}" loading="lazy" onerror="handleImgError(this)" />
+                <div class="photo-missing"><strong>${c.name}</strong><span>找不到 images/${num}.jpg</span></div>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title" onclick="openDetailModal(${c.id})">${c.name}</h3>
+              <div class="product-meta">${c.sizes[0].label} ｜ ${c.flavor.split("/")[0].trim()}</div>
+              <p class="product-desc">${c.desc}</p>
+              <div class="product-footer">
+                <span class="product-price">NT$${c.sizes[0].price.toLocaleString()}</span>
+                <div class="product-actions">
+                  <button class="btn-sm-detail" onclick="openDetailModal(${c.id})">詳情</button>
+                  <button class="btn-sm-add" onclick="quickAddToCart(${c.id})">+ 加入</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("categoryTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll("#categoryTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.dataset.cat;
+      renderProducts();
+    });
+    document.getElementById("searchInput").addEventListener("input", e => { currentSearch = e.target.value; renderProducts(); });
+
+    let detailSizeIdx = 0;
+    function openDetailModal(id) {
+      const c = cakesData.find(x => x.id === id);
+      if (!c) return;
+      detailSizeIdx = 0;
+      const num = getImgFileNum(c.id);
+      document.getElementById("detailModalContent").innerHTML = `
+        <div class="detail-modal-img">
+          <div class="cake-photo-wrap">
+            <img src="${getImgPath(c.id)}" data-num="${num}" alt="${c.name}" onerror="handleImgError(this)" />
+            <div class="photo-missing"><strong>${c.name}</strong><span>images/${num}.jpg</span></div>
+          </div>
+        </div>
+        <div class="detail-modal-body">
+          <div>
+            <span style="font-size:0.78rem; color:var(--pink-deep); letter-spacing:0.1em;">${c.categories.join(" · ")}</span>
+            <h2 style="font-size:1.45rem; margin:6px 0 10px;">${c.name}</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">${c.desc}</p>
+            <div style="background:var(--bg-cream); padding:11px 13px; border-radius:10px; font-size:0.83rem; margin-bottom:18px;">
+              <strong>風味組成：</strong>${c.flavor}
+            </div>
+            <div style="margin-bottom:18px;">
+              <label class="custom-label" style="font-size:0.85rem;">選擇尺寸</label>
+              <div class="option-pills" id="detailSizePills">
+                ${c.sizes.map((s, i) => `<button type="button" class="pill-choice ${i === 0 ? "selected" : ""}" onclick="selectDetailSize(${c.id}, ${i}, this)">${s.label} · NT$${s.price.toLocaleString()}</button>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <span style="color:var(--text-muted); font-size:0.88rem;">商品售價</span>
+              <strong id="detailModalPrice" style="font-family:'Noto Serif TC',serif; font-size:1.45rem; color:var(--pink-deep);">NT$${c.sizes[0].price.toLocaleString()}</strong>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="addDetailToCart(${c.id})">加入購物車</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function selectDetailSize(id, idx, btn) {
+      detailSizeIdx = idx;
+      const c = cakesData.find(x => x.id === id);
+      document.querySelectorAll("#detailSizePills .pill-choice").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      document.getElementById("detailModalPrice").textContent = `NT$${c.sizes[idx].price.toLocaleString()}`;
+    }
+
+    function closeDetailModal() { document.getElementById("detailModal").classList.remove("open"); }
+
+    function addDetailToCart(id) {
+      const c = cakesData.find(x => x.id === id);
+      const s = c.sizes[detailSizeIdx];
+      addToCart({ uid: `cake-${c.id}-${detailSizeIdx}`, cakeId: c.id, name: c.name, spec: `${s.label}｜${c.flavor.split("/")[0].trim()}`, price: s.price, isCustom: false });
+      closeDetailModal();
+    }
+
+    function quickAddToCart(id) {
+      const c = cakesData.find(x => x.id === id);
+      const s = c.sizes[0];
+      addToCart({ uid: `cake-${c.id}-0`, cakeId: c.id, name: c.name, spec: s.label, price: s.price, isCustom: false });
+    }
+
+    const customState = {
+      sizeVal: "6 吋經典款（約 4-6 人）", sizeShort: "6 吋經典款", basePrice: 1380,
+      sponge: "原味香草戚風", spongeAdd: 0, filling: "新鮮大湖草莓", fillingAdd: 0,
+      colorName: "奶油純白", colorHex: "#FFFDF9", message: "Happy Birthday ♡"
+    };
+
+    function updateCustomPreview() {
+      const total = customState.basePrice + customState.spongeAdd + customState.fillingAdd;
+      document.getElementById("customVisualBoard").style.backgroundColor = customState.colorHex;
+      document.getElementById("previewMsg").textContent = customState.message || "（無寫字）";
+      document.getElementById("previewSizeBadge").textContent = customState.sizeShort;
+      document.getElementById("sumSize").textContent = customState.sizeVal;
+      document.getElementById("sumSponge").textContent = customState.sponge;
+      document.getElementById("sumFilling").textContent = customState.filling;
+      document.getElementById("sumColor").textContent = customState.colorName;
+      document.getElementById("sumMsg").textContent = customState.message || "不需寫字";
+      document.getElementById("customPriceDisplay").textContent = `NT$${total.toLocaleString()}`;
+    }
+
+    function bindCustomGroup(id, onSelect) {
+      document.getElementById(id).addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        document.querySelectorAll(`#${id} button`).forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        onSelect(btn);
+        updateCustomPreview();
+      });
+    }
+    bindCustomGroup("customSizeOptions", b => { customState.sizeVal = b.dataset.val; customState.sizeShort = b.dataset.short; customState.basePrice = Number(b.dataset.price); });
+    bindCustomGroup("customSpongeOptions", b => { customState.sponge = b.dataset.val; customState.spongeAdd = Number(b.dataset.add); });
+    bindCustomGroup("customFillingOptions", b => { customState.filling = b.dataset.val; customState.fillingAdd = Number(b.dataset.add); });
+    bindCustomGroup("customColorOptions", b => { customState.colorName = b.dataset.val; customState.colorHex = b.dataset.hex; });
+    document.getElementById("customTextInput").addEventListener("input", e => { customState.message = e.target.value.trim(); updateCustomPreview(); });
+
+    function addCustomCakeToCart() {
+      const total = customState.basePrice + customState.spongeAdd + customState.fillingAdd;
+      const msg = customState.message ? `寫字「${customState.message}」` : "無寫字";
+      addToCart({
+        uid: `custom-${Date.now()}`, cakeId: null, colorHex: customState.colorHex,
+        name: `客製化韓系奶油蛋糕 (${customState.sizeShort})`,
+        spec: `${customState.sponge} / ${customState.filling} / ${customState.colorName} / ${msg}`,
+        price: total, isCustom: true
+      });
+    }
+
+    let cart = [];
+    try { const s = localStorage.getItem("sweet_diary_cart"); if (s) cart = JSON.parse(s); } catch (_) {}
+    function saveCart() { try { localStorage.setItem("sweet_diary_cart", JSON.stringify(cart)); } catch (_) {} }
+
+    function addToCart(item) {
+      const ex = cart.find(c => c.uid === item.uid);
+      if (ex) ex.qty += 1; else cart.push({ ...item, qty: 1 });
+      saveCart(); renderCart(); showToast(`已將「${item.name}」加入購物車`);
+    }
+    function updateCartQty(uid, delta) {
+      const item = cart.find(c => c.uid === uid);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.uid !== uid);
+      saveCart(); renderCart();
+    }
+    function removeFromCart(uid) { cart = cart.filter(c => c.uid !== uid); saveCart(); renderCart(); }
+    function getCartTotal() { return cart.reduce((sum, i) => sum + i.price * i.qty, 0); }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartTotalDisplay").textContent = `NT$${getCartTotal().toLocaleString()}`;
+      const box = document.getElementById("cartItemsContainer");
+      if (!cart.length) {
+        box.innerHTML = `<div class="cart-empty"><div style="font-size:2.3rem; margin-bottom:8px;">🍰</div><p>購物車目前還是空的喔</p><p style="font-size:0.83rem; margin-top:4px;">快去挑選心儀的手工蛋糕吧！</p></div>`;
+        return;
+      }
+      box.innerHTML = cart.map(item => {
+        let thumb = `<div class="cart-item-thumb" style="background:${item.colorHex || "#F9EBEE"};">🎂</div>`;
+        if (!item.isCustom && item.cakeId) {
+          const num = getImgFileNum(item.cakeId);
+          thumb = `<div class="cart-item-thumb"><div class="cake-photo-wrap"><img src="${getImgPath(item.cakeId)}" data-num="${num}" alt="${escapeHtml(item.name)}" onerror="handleImgError(this)" /><div class="photo-missing"><span>#${num}</span></div></div></div>`;
+        }
+        return `
+          <div class="cart-item">
+            ${thumb}
+            <div class="cart-item-info">
+              <div class="cart-item-title">${escapeHtml(item.name)}</div>
+              <div class="cart-item-spec">${escapeHtml(item.spec)}</div>
+              <div class="cart-item-bottom">
+                <div class="qty-ctrl">
+                  <button onclick="updateCartQty('${item.uid}', -1)">−</button><span>${item.qty}</span><button onclick="updateCartQty('${item.uid}', 1)">+</button>
+                </div>
+                <strong style="color:var(--pink-deep); font-size:0.94rem;">NT$${(item.price * item.qty).toLocaleString()}</strong>
+                <button class="remove-item-btn" onclick="removeFromCart('${item.uid}')">移除</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCart() { document.getElementById("cartBackdrop").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+    function closeCart() { document.getElementById("cartBackdrop").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+
+    function getMinPickupDate() {
+      const d = new Date(); d.setDate(d.getDate() + 3);
+      return d.toISOString().split("T")[0];
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) { showToast("請先將喜愛的蛋糕加入購物車再結帳喔！"); return; }
+      closeCart();
+      const minDate = getMinPickupDate();
+      const sub = getCartTotal();
+      document.getElementById("checkoutModalBody").innerHTML = `
+        <h2 style="font-size:1.45rem; margin-bottom:6px;">線上訂購與結帳</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">手工蛋糕為接單新鮮製作，最早可選擇 3 日後（${minDate}）取貨或配送。</p>
+        <form onsubmit="submitOrder(event)">
+          <div class="form-grid-2" style="margin-bottom:14px;">
+            <div>
+              <label class="custom-label" style="font-size:0.83rem;">取貨方式 *</label>
+              <select class="text-input" id="deliveryMethod" onchange="updateCheckoutTotal()">
+                <option value="門市自取" data-fee="0">大安旗艦店門市自取（免運費）</option>
+                <option value="雙北低溫專車配送" data-fee="220">雙北低溫專車配送（+NT$220）</option>
+              </select>
+            </div>
+            <div><label class="custom-label" style="font-size:0.83rem;">取貨 / 配送日期 *</label><input type="date" class="text-input" id="pickupDate" min="${minDate}" value="${minDate}" required /></div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:14px;">
+            <div>
+              <label class="custom-label" style="font-size:0.83rem;">希望時段 *</label>
+              <select class="text-input" id="pickupTime">
+                <option value="11:00 - 13:00">11:00 - 13:00</option>
+                <option value="13:00 - 16:00">13:00 - 16:00</option>
+                <option value="16:00 - 19:00">16:00 - 19:00</option>
+              </select>
+            </div>
+            <div>
+              <label class="custom-label" style="font-size:0.83rem;">付款方式 *</label>
+              <select class="text-input" id="paymentMethod">
+                <option value="線上信用卡模擬付款">線上信用卡模擬付款</option>
+                <option value="LINE Pay 模擬支付">LINE Pay 模擬支付</option>
+                <option value="門市取貨付款">門市取貨付款</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:14px;">
+            <div><label class="custom-label" style="font-size:0.83rem;">訂購人姓名 *</label><input type="text" class="text-input" id="orderName" required placeholder="請輸入真實姓名" /></div>
+            <div><label class="custom-label" style="font-size:0.83rem;">聯絡手機 *</label><input type="tel" class="text-input" id="orderPhone" required placeholder="09XX-XXX-XXX" /></div>
+          </div>
+          <div style="margin-bottom:14px;"><label class="custom-label" style="font-size:0.83rem;">電子信箱 *</label><input type="email" class="text-input" id="orderEmail" required placeholder="name@example.com" /></div>
+          <div id="addressGroup" style="margin-bottom:14px; display:none;"><label class="custom-label" style="font-size:0.83rem;">配送地址（雙北地區）*</label><input type="text" class="text-input" id="orderAddress" placeholder="請輸入詳細收件地址" /></div>
+          <div style="margin-bottom:16px;"><label class="custom-label" style="font-size:0.83rem;">訂單備註（蠟燭需求 / 小卡文字）</label><input type="text" class="text-input" id="orderNote" placeholder="例如：需要數字蠟燭 25、附 6 人份餐盤" /></div>
+          <div style="background:var(--bg-cream); padding:14px; border-radius:12px; border:1px solid var(--border); margin-bottom:18px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:4px;"><span>蛋糕小計</span><span>NT$${sub.toLocaleString()}</span></div>
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;"><span>運費</span><span id="checkoutFee">NT$0</span></div>
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.12rem; color:var(--pink-deep); padding-top:8px; border-top:1px solid var(--border);">
+              <span>應付總金額</span><span id="checkoutGrandTotal">NT$${sub.toLocaleString()}</span>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">確認送出訂單並模擬付款</button>
+        </form>
+      `;
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function updateCheckoutTotal() {
+      const sel = document.getElementById("deliveryMethod");
+      const fee = Number(sel.selectedOptions[0].dataset.fee || 0);
+      const grp = document.getElementById("addressGroup");
+      const inp = document.getElementById("orderAddress");
+      grp.style.display = fee > 0 ? "block" : "none";
+      inp.required = fee > 0;
+      document.getElementById("checkoutFee").textContent = `NT$${fee.toLocaleString()}`;
+      document.getElementById("checkoutGrandTotal").textContent = `NT$${(getCartTotal() + fee).toLocaleString()}`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const sel = document.getElementById("deliveryMethod");
+      const fee = Number(sel.selectedOptions[0].dataset.fee || 0);
+      const total = getCartTotal() + fee;
+      const orderNo = `SD${new Date().toISOString().slice(0, 10).replace(/-/g, "")}${Math.floor(1000 + Math.random() * 9000)}`;
+      const name = document.getElementById("orderName").value;
+      const phone = document.getElementById("orderPhone").value;
+      const email = document.getElementById("orderEmail").value;
+      const date = document.getElementById("pickupDate").value;
+      const time = document.getElementById("pickupTime").value;
+      const payment = document.getElementById("paymentMethod").value;
+      const addr = document.getElementById("orderAddress").value;
+      const note = document.getElementById("orderNote").value;
+      const list = cart.map(i => `<li>${escapeHtml(i.name)} × ${i.qty} <span style="color:var(--text-muted); font-size:0.8rem;">(${escapeHtml(i.spec)})</span></li>`).join("");
+
+      document.getElementById("checkoutModalBody").innerHTML = `
+        <div style="text-align:center; padding:8px 0;">
+          <div style="width:60px; height:60px; margin:0 auto 14px; border-radius:50%; background:var(--bg-pink); color:var(--pink-deep); display:flex; align-items:center; justify-content:center; font-size:1.7rem;">✓</div>
+          <h2 style="font-size:1.5rem; margin-bottom:8px;">訂單已確認！感謝您的訂購</h2>
+          <p style="color:var(--text-muted); font-size:0.88rem;">我們已將訂單明細寄送至 <strong>${escapeHtml(email)}</strong>，期待為您送上幸福甜蜜。</p>
+          <div class="receipt-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <span>訂單編號</span><strong style="color:var(--pink-deep);">${orderNo}</strong>
+            </div>
+            <p style="margin-bottom:5px;"><strong>訂購人：</strong>${escapeHtml(name)} (${escapeHtml(phone)})</p>
+            <p style="margin-bottom:5px;"><strong>取貨方式：</strong>${escapeHtml(sel.value)} ${addr ? `（${escapeHtml(addr)}）` : ""}</p>
+            <p style="margin-bottom:5px;"><strong>預約時間：</strong>${date} ｜ ${time}</p>
+            <p style="margin-bottom:5px;"><strong>付款狀態：</strong>${escapeHtml(payment)}（模擬授權成功）</p>
+            ${note ? `<p style="margin-bottom:5px;"><strong>備註事項：</strong>${escapeHtml(note)}</p>` : ""}
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+              <strong>訂購品項：</strong><ul style="padding-left:18px; margin-top:5px;">${list}</ul>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:1.08rem;">
+              <strong>實付總金額</strong><strong style="color:var(--pink-deep);">NT$${total.toLocaleString()}</strong>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="closeCheckoutModal()">返回甜蜜日記首頁</button>
+        </div>
+      `;
+      cart = []; saveCart(); renderCart();
+    }
+
+    function closeCheckoutModal() { document.getElementById("checkoutModal").classList.remove("open"); }
+    function submitContactForm(e) { e.preventDefault(); showToast(`謝謝 ${document.getElementById("contactName").value}，我們已收到您的留言，將於 24 小時內回覆！`); e.target.reset(); }
+    function toggleMobileNav() { document.getElementById("mobileNav").classList.toggle("open"); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function initReveal() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    }
+
+    renderHeroShowcase();
+    renderProducts();
+    renderCart();
+    updateCustomPreview();
+    initReveal();
+  </script>
+</body>
+</html>
